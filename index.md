@@ -3,17 +3,18 @@ title: "Transformers 源码解析"
 date: 2026-04-01T15:30:00+08:00
 lastmod: 2026-04-01T15:30:00+08:00
 draft: false
-description: "HuggingFace Transformers 库源码阅读笔记"
+description: "HuggingFace Transformers 库source_code笔记"
 slug: "transformers-code-view"
-tags: ["Transformers", "源码解析", "HuggingFace"]
-categories: ["源码阅读"]
+tags: ["source_code"]
+categories: ["source_code"]
+
 comments: true
 math: true
 ---
 
 # Transformers 源码解析
 
-HuggingFace Transformers 库的源码阅读笔记，深入理解模型架构、训练流程和推理优化。
+HuggingFace Transformers 库的source_code笔记，深入理解模型架构、训练流程和推理优化。
 
 ## 目录
 
@@ -56,3 +57,4 @@ HuggingFace Transformers 库的源码阅读笔记，深入理解模型架构、�
 
 - [Transformers 官方文档](https://huggingface.co/docs/transformers/)
 - [Transformers GitHub](https://github.com/huggingface/transformers)
+
