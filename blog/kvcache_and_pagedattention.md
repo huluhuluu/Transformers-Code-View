@@ -1,2 +1,0 @@
-# KV Cache and PagedAttention
-

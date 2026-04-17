@@ -1,19 +1,11 @@
 # Transformers-Code-View
-Code view for huggingface package: transformers.
+以 Qwen3 为例的 HuggingFace Transformers 源码解析。
 
 # Directory
-## 1. Transformers
-- [Module construction](./blog/module_construction.md) [**TODO**]
-- [Fine tune and loss](./blog/fine_tune_and_loss.md) [**TODO**]
 
-## 2. LLM Inference
+## Qwen3 Code Reading
 
-- [Speculative decoding](./blog/speculative_decoding.md) [**TODO**]
-- [Decoding strategy](./blog/decoding_strategy.md) [**TODO**]
-- [Continuous batching](./blog/continuous_batching.md) [**TODO**]
-- [KV Cache and PagedAttention](./blog/kvcache_and_pagedattention.md) [**TODO**]
-
-## 3. SLM Inference
-
-- [Scaling test time](./blog/scaling_test_time.md) [**TODO**]
-
+- [Module Construction](./blog/module-construction/index.md) — 模型构建流程
+- [Attention Mechanisms](./blog/attention-mechanisms/index.md) — 注意力机制实现
+- [KV Cache](./blog/kv-cache/index.md) — KV Cache 实现与优化
+- [Fine Tune and Loss](./blog/finetune-and-loss/index.md) — 微调训练与 Loss 计算
