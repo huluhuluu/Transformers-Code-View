@@ -2,7 +2,7 @@
 title: "Qwen3 代码阅读: KV Cache"
 date: 2026-04-03T12:00:00+08:00
 lastmod: 2026-04-03T12:00:00+08:00
-draft: false
+draft: true
 description: "以 Qwen3 为例解读 Transformers 中 KV Cache 的实现与优化"
 slug: "transformers-kv-cache"
 tags: ["transformers", "qwen3"]

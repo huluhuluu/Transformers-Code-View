@@ -1,9 +1,9 @@
 ---
 title: "Transformers 源码解析"
 date: 2026-04-01T15:30:00+08:00
-lastmod: 2026-04-03T15:30:00+08:00
-draft: false
-description: "以 Qwen3 为例，深入解读 HuggingFace Transformers 模型构建、训练与推理"
+lastmod: 2026-05-14T00:00:00+08:00
+draft: true
+description: "以 Qwen3 为例，梳理 HuggingFace Transformers 中模型构建、注意力、KV Cache 与训练代码"
 slug: "transformers-code-view"
 tags: ["source_code"]
 categories: ["source_code"]
@@ -16,29 +16,27 @@ math: true
 
 # Transformers 源码解析
 
-以 **Qwen3** 为例，深入解读 HuggingFace Transformers 库的核心代码。涵盖模型构建、注意力机制、KV Cache 与微调训练。
+这组内容以 `Qwen3` 为主线，拆开阅读 HuggingFace `Transformers` 里最核心的几段代码：模型构建、注意力实现、`KV Cache` 推理路径，以及微调训练阶段的 `Loss` 计算。重点不是做 API 教程，而是把“从入口函数一路走到关键模块”的代码阅读路径整理出来。
 
-## 目录
+- 🚧 **TODO**：系列仍在重构中，当前统一保持 `draft`，后续会继续补调用链、类图、关键函数索引和配套示意图。
 
-### Qwen3 代码阅读
+## 系列目录
 
-| 篇章 | 说明 | 链接 |
+| 文章 | 说明 | 状态 |
 |------|------|------|
-| Module Construction | 从 Config 到完整模型的构建流程 | [阅读](/p/transformers-module-construction/) |
-| Attention 机制 | MHA/GQA、RoPE、FlashAttention/SDPA 后端 | [阅读](/p/transformers-attention/) |
-| KV Cache | 自回归推理中 KV Cache 的实现与优化 | [阅读](/p/transformers-kv-cache/) |
-| Fine Tune and Loss | CausalLM Loss 计算、LoRA/QLoRA 微调 | [阅读](/p/transformers-finetune-loss/) |
-
----
+| [Qwen3 代码阅读: Module Construction](/p/transformers-module-construction/) | 从 `config`、`model class` 到完整 `CausalLM` 模型的构建流程 | 🚧 TODO |
+| [Qwen3 代码阅读: Attention 机制](/p/transformers-attention/) | `MHA/GQA`、`RoPE`、`QK Norm` 与 `FlashAttention/SDPA` 后端切换 | 🚧 TODO |
+| [Qwen3 代码阅读: KV Cache](/p/transformers-kv-cache/) | 自回归推理中 `KV Cache` 的缓存结构、更新逻辑与推理路径 | 🚧 TODO |
+| [Qwen3 代码阅读: Fine Tune and Loss](/p/transformers-finetune-loss/) | `CausalLM` 的 `Loss` 计算、训练入口，以及 `LoRA/QLoRA` 微调接入点 | 🚧 TODO |
 
 ## 阅读建议
 
-建议按以下顺序阅读：
+建议按下面的顺序看：
 
-1. **模型构建** — 理解 Qwen3 的整体结构和模块层次
-2. **注意力机制** — 深入 Attention 实现、GQA 与 RoPE
-3. **KV Cache** — 理解推理阶段的核心优化
-4. **微调与 Loss** — 掌握训练流程和 LoRA 集成
+1. **模型构建**：先把 `AutoModel` 到具体 `Qwen3ForCausalLM` 的类层次和初始化路径理顺。
+2. **注意力机制**：再看一层 `Decoder Layer` 里最核心的 `Attention` 分支和后端选择。
+3. **KV Cache**：理解推理阶段为什么能复用历史 `K/V`，以及代码里如何维护缓存。
+4. **微调与 Loss**：最后回到训练侧，串起 `forward`、标签对齐、`Loss` 计算和参数高效微调。
 
 ## 参考资源
 

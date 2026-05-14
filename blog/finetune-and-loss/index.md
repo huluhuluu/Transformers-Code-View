@@ -2,7 +2,7 @@
 title: "Qwen3 代码阅读: Fine Tune and Loss"
 date: 2026-04-03T11:00:00+08:00
 lastmod: 2026-04-03T11:00:00+08:00
-draft: false
+draft: true
 description: "以 Qwen3 为例解读 Transformers 中的微调训练与 Loss 计算"
 slug: "transformers-finetune-loss"
 tags: ["transformers", "qwen3"]

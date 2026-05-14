@@ -2,7 +2,7 @@
 title: "Qwen3 代码阅读: Attention 机制"
 date: 2026-04-03T13:00:00+08:00
 lastmod: 2026-04-03T13:00:00+08:00
-draft: false
+draft: true
 description: "以 Qwen3 为例解读 Transformers 中不同注意力机制的实现"
 slug: "transformers-attention"
 tags: ["transformers", "qwen3"]

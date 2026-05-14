@@ -2,7 +2,7 @@
 title: "Qwen3 代码阅读: Module Construction"
 date: 2026-04-03T10:00:00+08:00
 lastmod: 2026-04-03T10:00:00+08:00
-draft: false
+draft: true
 description: "以 Qwen3 为例解读 HuggingFace Transformers 的模型构建流程"
 slug: "transformers-module-construction"
 tags: ["transformers", "qwen3"]
